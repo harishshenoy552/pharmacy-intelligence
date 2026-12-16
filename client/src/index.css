@@ -1,0 +1,163 @@
+@import "@databricks/appkit-ui/styles.css";
+
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opt_sz,wght@0,6..12,400..900&family=Inter:wght@400..800&display=swap");
+
+/*
+ * Pharmacy Intelligence — grocery-green palette.
+ * Brand values live as easy-to-change CSS variables, then map onto the
+ * AppKit theme tokens the components read.
+ */
+:root {
+  /* Brand palette */
+  --pub-green: #3e8e3f; /* primary */
+  --pub-deep: #1f5e2b; /* headers / nav */
+  --pub-lime: #8cc63f; /* highlight */
+  --pub-cream: #faf7f0; /* page background */
+  --pub-charcoal: #23302a; /* text */
+  --pub-orange: #f28c28; /* warning */
+  --pub-red: #d64545; /* negative / at-risk */
+  --pub-blue: #3a6ea5; /* neutral / info */
+
+  --radius: 0.75rem;
+
+  --background: #faf7f0;
+  --foreground: #23302a;
+  --card: #ffffff;
+  --card-foreground: #23302a;
+  --popover: #ffffff;
+  --popover-foreground: #23302a;
+  --primary: #3e8e3f;
+  --primary-foreground: #ffffff;
+  --secondary: #eef4e6;
+  --secondary-foreground: #1f5e2b;
+  --muted: #f1ede3;
+  --muted-foreground: #5a6b5d;
+  --accent: #8cc63f;
+  --accent-foreground: #23302a;
+  --destructive: #d64545;
+  --destructive-foreground: #ffffff;
+  --success: #3e8e3f;
+  --success-foreground: #ffffff;
+  --warning: #f28c28;
+  --warning-foreground: #3a2410;
+  --border: #e6e0d2;
+  --input: #e6e0d2;
+  --ring: #3e8e3f;
+
+  --chart-cat-1: #3e8e3f;
+  --chart-cat-2: #3a6ea5;
+  --chart-cat-3: #f28c28;
+  --chart-cat-4: #8cc63f;
+  --chart-cat-5: #d64545;
+  --chart-cat-6: #1f5e2b;
+  --chart-cat-7: #7a5ca5;
+  --chart-cat-8: #2ba5a0;
+
+  --chart-seq-1: #e4efd4;
+  --chart-seq-2: #c7e09f;
+  --chart-seq-3: #a7cf6a;
+  --chart-seq-4: #8cc63f;
+  --chart-seq-5: #5fa83a;
+  --chart-seq-6: #3e8e3f;
+  --chart-seq-7: #2d7733;
+  --chart-seq-8: #1f5e2b;
+
+  --chart-div-1: #d64545;
+  --chart-div-2: #e58a5a;
+  --chart-div-3: #f2c08a;
+  --chart-div-4: #f0ead9;
+  --chart-div-5: #b9d79a;
+  --chart-div-6: #7bb84e;
+  --chart-div-7: #4f9b3f;
+  --chart-div-8: #1f5e2b;
+
+  --chart-grid: #e6e0d2;
+  --chart-axis-label: #5a6b5d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pub-cream: #141a15;
+    --background: #121712;
+    --foreground: #eef2ea;
+    --card: #1b231c;
+    --card-foreground: #eef2ea;
+    --popover: #1b231c;
+    --popover-foreground: #eef2ea;
+    --primary: #5fb35f;
+    --primary-foreground: #0d120d;
+    --secondary: #243026;
+    --secondary-foreground: #d6e8cf;
+    --muted: #222c23;
+    --muted-foreground: #9fb0a0;
+    --accent: #8cc63f;
+    --accent-foreground: #141a15;
+    --destructive: #e46a6a;
+    --destructive-foreground: #140a0a;
+    --success: #5fb35f;
+    --success-foreground: #0d120d;
+    --warning: #f2a44f;
+    --warning-foreground: #241506;
+    --border: #2c382d;
+    --input: #2c382d;
+    --ring: #5fb35f;
+
+    --chart-cat-1: #5fb35f;
+    --chart-cat-2: #6c9fd6;
+    --chart-cat-3: #f2a44f;
+    --chart-cat-4: #a7d85e;
+    --chart-cat-5: #e46a6a;
+    --chart-cat-6: #8cc63f;
+    --chart-cat-7: #a98fd1;
+    --chart-cat-8: #4fc8c2;
+
+    --chart-grid: #2c382d;
+    --chart-axis-label: #9fb0a0;
+  }
+}
+
+body {
+  font-family: "Nunito Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: "Nunito Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* Receipt card dotted edge */
+.receipt-edge {
+  background-image: radial-gradient(circle at 6px -3px, transparent 6px, var(--card) 6.5px);
+  background-size: 14px 14px;
+  background-repeat: repeat-x;
+  background-position: left bottom;
+}
+
+/* Live architecture diagram: flowing dashes along active edges */
+@keyframes arch-flow {
+  to { stroke-dashoffset: -24; }
+}
+.arch-edge-active {
+  stroke-dasharray: 7 5;
+  animation: arch-flow 0.9s linear infinite;
+}
+.arch-edge-rev {
+  animation-direction: reverse;
+}
+@keyframes arch-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+.arch-pulse {
+  animation: arch-pulse 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arch-edge-active, .arch-pulse { animation: none; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  .print-break { page-break-before: always; }
+  body { background: #fff; }
+}
