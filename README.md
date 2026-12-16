@@ -16,6 +16,10 @@ The server creates its own tables (schema `pharmacy_app`) on first start. If no 
 
 Built with [Databricks AppKit](https://developers.databricks.com/docs/appkit/v0/) (React, TypeScript, Tailwind).
 
+## Credits
+
+App designed and built by **Kelly Morris** (Databricks). Packaged for deployment by Harish Shenoy (Databricks).
+
 ## Prerequisites
 
 - A Databricks workspace with **Databricks Apps** and **Lakebase Postgres (Autoscaling)** enabled. Both run on Databricks-managed serverless compute, so serverless must be allowed in the workspace.
